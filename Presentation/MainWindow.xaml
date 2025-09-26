@@ -1,0 +1,93 @@
+﻿<Window x:Class="Presentation.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Presentation"
+        mc:Ignorable="d"
+        Title="CRUD Clientes" Height="500" Width="850">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Buscar -->
+            <RowDefinition Height="2*"/>
+            <!-- DataGrid -->
+            <RowDefinition Height="3*"/>
+            <!-- Formulario -->
+        </Grid.RowDefinitions>
+
+        <!-- 🔍 Buscar -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Label Content="Buscar:" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="txtBuscar" Width="200" Margin="5"/>
+            <Button Content="Buscar" Width="80" Margin="5" Click="BtnBuscar_Click"/>
+        </StackPanel>
+
+        <!-- 📋 DataGrid -->
+        <DataGrid x:Name="dgClientes" Grid.Row="1" AutoGenerateColumns="True" IsReadOnly="True"
+                  SelectionMode="Single" SelectionChanged="dgClientes_SelectionChanged"/>
+
+        <!-- 📝 Formulario -->
+        <StackPanel Grid.Row="2" Orientation="Vertical">
+            <WrapPanel>
+                <StackPanel Margin="5">
+                    <TextBlock Text="IdCliente" FontWeight="Bold"/>
+                    <TextBox x:Name="txtId" Width="100"/>
+                </StackPanel>
+                <StackPanel Margin="5">
+                    <TextBlock Text="Nombre Compañía" FontWeight="Bold"/>
+                    <TextBox x:Name="txtNombreCompania" Width="200"/>
+                </StackPanel>
+                <StackPanel Margin="5">
+                    <TextBlock Text="Nombre Contacto" FontWeight="Bold"/>
+                    <TextBox x:Name="txtNombreContacto" Width="200"/>
+                </StackPanel>
+                <StackPanel Margin="5">
+                    <TextBlock Text="Cargo Contacto" FontWeight="Bold"/>
+                    <TextBox x:Name="txtCargoContacto" Width="200"/>
+                </StackPanel>
+            </WrapPanel>
+
+            <WrapPanel>
+                <StackPanel Margin="5">
+                    <TextBlock Text="Dirección" FontWeight="Bold"/>
+                    <TextBox x:Name="txtDireccion" Width="200"/>
+                </StackPanel>
+                <StackPanel Margin="5">
+                    <TextBlock Text="Ciudad" FontWeight="Bold"/>
+                    <TextBox x:Name="txtCiudad" Width="150"/>
+                </StackPanel>
+                <StackPanel Margin="5">
+                    <TextBlock Text="Región" FontWeight="Bold"/>
+                    <TextBox x:Name="txtRegion" Width="150"/>
+                </StackPanel>
+                <StackPanel Margin="5">
+                    <TextBlock Text="Código Postal" FontWeight="Bold"/>
+                    <TextBox x:Name="txtCodPostal" Width="100"/>
+                </StackPanel>
+            </WrapPanel>
+
+            <WrapPanel>
+                <StackPanel Margin="5">
+                    <TextBlock Text="País" FontWeight="Bold"/>
+                    <TextBox x:Name="txtPais" Width="150"/>
+                </StackPanel>
+                <StackPanel Margin="5">
+                    <TextBlock Text="Teléfono" FontWeight="Bold"/>
+                    <TextBox x:Name="txtTelefono" Width="150"/>
+                </StackPanel>
+                <StackPanel Margin="5">
+                    <TextBlock Text="Fax" FontWeight="Bold"/>
+                    <TextBox x:Name="txtFax" Width="150"/>
+                </StackPanel>
+            </WrapPanel>
+
+            <WrapPanel HorizontalAlignment="Center" Margin="10">
+                <Button x:Name="BtnAgregar" Content="Agregar" Width="80" Margin="5" Click="BtnAgregar_Click"/>
+                <Button x:Name="BtnActualizar" Content="Actualizar" Width="80" Margin="5" Click="BtnActualizar_Click"/>
+                <Button x:Name="BtnEliminar" Content="Eliminar" Width="80" Margin="5" Click="BtnEliminar_Click"/>
+                <Button x:Name="BtnRefrescar" Content="Refrescar" Width="80" Margin="5" Click="BtnRefrescar_Click"/>
+            </WrapPanel>
+        </StackPanel>
+    </Grid>
+</Window>
